@@ -1,0 +1,28 @@
+name: aura-grind
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 */6 * * *'
+concurrency:
+  group: aura-grind
+  cancel-in-progress: false
+jobs:
+  grind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        wallet: [5, 13]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --no-audit --no-fund
+      - name: grind wallet ${{ matrix.wallet }}
+        env:
+          ENC_FILE: key${{ matrix.wallet }}.enc
+          MINUTES: '340'
+          GRIND_PASS: ${{ secrets.GRIND_PASS }}
+        run: node grind.mjs
