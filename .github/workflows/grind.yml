@@ -2,7 +2,7 @@ name: aura-grind
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7 */6 * * *'
+    - cron: '*/30 * * * *'
 concurrency:
   group: aura-grind
   cancel-in-progress: false
