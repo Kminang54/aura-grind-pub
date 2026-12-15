@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        wallet: [23, 24, 25]
+        wallet: [26]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
