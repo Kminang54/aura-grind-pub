@@ -11,7 +11,7 @@ const STAKING = '0x9D001EAa62E3c8A7E3f5a47523Fa7DC3790fcBBB';
 const ROUTER = '0xF456737D17C2Bbb348fd4F7D1b000D62A46FB3b5';
 const PROGRESS = 'grind-progress.json';
 const MAX_STAKES = 0;
-const WINDOW = 30;
+const WINDOW = 40;
 const SWAP_ZKLTC = '0.25';
 const AURA_TARGET = parseEther('4000000');
 const STAKE_AMT = parseEther('5');
@@ -138,7 +138,7 @@ while (true) {
       // concurrent batch broadcast: pre-sign BATCH txs, fire together
       const room = WINDOW - inflight.size;
       const remaining = MAX_STAKES > 0 ? MAX_STAKES - sent : room;
-      const batchSize = Math.min(30, room, remaining);
+      const batchSize = Math.min(40, room, remaining);
       if (batchSize > 0) {
         const startNonce = nonce;
         const signedTxs = [];
